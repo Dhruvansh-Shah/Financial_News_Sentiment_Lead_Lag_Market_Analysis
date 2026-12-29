@@ -225,7 +225,16 @@ def run_event_study(
     )
 
     # 2. Empirical Model Comparison & Walk-Forward Weight Optimization
-    model_weights_payload = compare_and_optimize_models(daily_cars_df, sentiment_df)
+    # Primary target = strictly tradable post-t0-close CAR[+1,+5] (immune to ex-post intraday headlines).
+    # Also compute CAR[0,+5] reaction+drift comparison for full transparency.
+    model_weights_payload = compare_and_optimize_models(
+        daily_cars_df, sentiment_df, target_col="car_post_1_p5"
+    )
+    reaction_0_5_payload = compare_and_optimize_models(
+        daily_cars_df, sentiment_df, target_col="car_post_0_p5"
+    )
+    model_weights_payload["target_window"] = "car_post_1_p5"
+    model_weights_payload["reaction_0_5_comparison"] = reaction_0_5_payload
     model_weights_payload["generated_at_utc"] = generated_at
     best_model = model_weights_payload.get("best_model")
     models_comp = model_weights_payload.get("models", [])
@@ -279,9 +288,39 @@ def run_event_study(
     )[:10]
     top_priced_in = sorted(
         [v for v in scored_list if v["classification"] == "priced_in"],
-        key=lambda x: (x["car_pre_m5_0"] if x["car_pre_m5_0"] is not None else -999.0),
-        reverse=True,
+        key=lambda x: (x["t_stat"] if x["t_stat"] is not None else 999.0),
     )[:10]
+
+    # Session-bucket breakdown (separates ex-post intraday commentary from overnight/pre-market!)
+    by_session_bucket: dict[str, Any] = {}
+    if not labeled_daily.empty:
+        for bkt in ("intraday", "after_hours", "pre_market", "weekend", "date_only"):
+            sub_b = labeled_daily[labeled_daily["session_bucket"] == bkt]
+            if sub_b.empty:
+                continue
+            pos_b = sub_b[sub_b["sentiment_label"] == "positive"]
+            neg_b = sub_b[sub_b["sentiment_label"] == "negative"]
+            by_session_bucket[bkt] = {
+                "n_events": int(len(sub_b)),
+                "n_positive": int(len(pos_b)),
+                "n_negative": int(len(neg_b)),
+                "ev0_pos_neg_spread": round(
+                    float(pos_b["car_event_0"].mean() - neg_b["car_event_0"].mean()), 6
+                )
+                if len(pos_b) >= 3 and len(neg_b) >= 3
+                else None,
+                "post_1_5_pos_mean": round(float(pos_b["car_post_1_p5"].mean()), 6)
+                if len(pos_b) >= 3
+                else None,
+                "post_1_5_neg_mean": round(float(neg_b["car_post_1_p5"].mean()), 6)
+                if len(neg_b) >= 3
+                else None,
+                "post_1_5_pos_neg_spread": round(
+                    float(pos_b["car_post_1_p5"].mean() - neg_b["car_post_1_p5"].mean()), 6
+                )
+                if len(pos_b) >= 3 and len(neg_b) >= 3
+                else None,
+            }
 
     # 6. Publisher Speed/Edge Leaderboard
     publishers = compute_publisher_leaderboard(
@@ -327,6 +366,7 @@ def run_event_study(
         },
         "aggregate_car": agg_all,
         "aggregate_car_by_precision": agg_by_precision,
+        "by_session_bucket": by_session_bucket,
         "top_news_followers": top_followers,
         "top_priced_in": top_priced_in,
         "ticker_scores": ticker_scores,
@@ -340,7 +380,9 @@ def run_event_study(
         else None,
         "note": (
             f"OLS market model estimated strictly on pre-event bars [{DAILY_EST_START_OFFSET}, {DAILY_EST_END_OFFSET}]. "
-            f"date_only events anchored conservatively at T+1; intraday 1h uses exact timestamps only."
+            f"date_only events anchored conservatively at T+1; intraday 1h uses exact timestamps only. "
+            f"News-Following Scores, publisher edge, and primary learned weights use strictly tradable CAR[+1,+5] "
+            f"(post-t0-close) to eliminate ex-post intraday commentary bias."
         ),
     }
 

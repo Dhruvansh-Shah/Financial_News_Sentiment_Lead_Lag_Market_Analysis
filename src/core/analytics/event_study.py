@@ -769,9 +769,11 @@ def compute_news_following_scores(
 
     Uses sign-aligned abnormal returns on directional (positive/negative) events:
     - ``car_pre_m5_0``: mean ``sign * sum(AR[-5..-1])`` (pre-news move in news direction)
-    - ``car_event_0``: mean ``sign * AR[0]`` (event-day gap/reaction)
-    - ``car_post_0_p5``: mean ``sign * sum(AR[0..+5])`` (total post-news reaction + drift)
-    - ``car_post_1_p5``: mean ``sign * sum(AR[+1..+5])`` (pure continuation drift after day 0)
+    - ``car_event_0``: mean ``sign * AR[0]`` (event-day reaction; may include ex-post intraday move)
+    - ``car_post_0_p5``: mean ``sign * sum(AR[0..+5])`` (total reaction + drift)
+    - ``car_post_1_p5``: mean ``sign * sum(AR[+1..+5])`` (**strictly tradable** post-t0-close drift)
+    - ``t_stat`` / ``p_value`` / ``score`` are computed strictly on ``car_post_1_p5`` so
+      ex-post intraday headlines cannot inflate a ticker's News-Following Score.
     - ``score``: bounded ``[0, 100]`` index = ``clip(50 + 15 * t_stat, 0, 100)``.
     """
     scores: dict[str, dict[str, Any]] = {}
@@ -804,37 +806,43 @@ def compute_news_following_scores(
                 "car_post_0_p5": round(float(sub["s_post_0_5"].mean()), 6) if n > 0 else None,
                 "car_post_1_p5": round(float(sub["s_post_1_5"].mean()), 6) if n > 0 else None,
                 "t_stat": None,
+                "t_stat_post_0_5": None,
                 "p_value": None,
                 "n_events": n,
                 "latest_close": latest_closes.get(ticker),
             }
             continue
 
-        vals = sub["s_post_0_5"].to_numpy(dtype=float)
-        vals = vals[np.isfinite(vals)]
-        n = int(vals.size)
+        vals_15 = sub["s_post_1_5"].to_numpy(dtype=float)
+        vals_15 = vals_15[np.isfinite(vals_15)]
+        vals_05 = sub["s_post_0_5"].to_numpy(dtype=float)
+        vals_05 = vals_05[np.isfinite(vals_05)]
+        n = int(vals_15.size)
         pre_mean = float(np.nanmean(sub["s_pre"].to_numpy(dtype=float)))
         ev0_mean = float(np.nanmean(sub["s_ev0"].to_numpy(dtype=float)))
-        post_0_5 = float(vals.mean())
-        post_1_5 = float(np.nanmean(sub["s_post_1_5"].to_numpy(dtype=float)))
+        post_0_5 = float(vals_05.mean()) if vals_05.size else 0.0
+        post_1_5 = float(vals_15.mean()) if vals_15.size else 0.0
 
-        if n > 1 and float(vals.std(ddof=1)) > 1e-12:
-            t_res = stats.ttest_1samp(vals, popmean=0.0)
+        if n > 1 and float(vals_15.std(ddof=1)) > 1e-12:
+            t_res = stats.ttest_1samp(vals_15, popmean=0.0)
             t_stat = float(t_res.statistic)
             p_val = float(t_res.pvalue)
         else:
             t_stat = 0.0
             p_val = 1.0
 
-        # Classification rule (principled economic separation)
-        if post_0_5 > 0 and (
-            t_stat >= 1.28 or (post_1_5 > 0.002 and post_0_5 > abs(pre_mean))
-        ):
+        if vals_05.size > 1 and float(vals_05.std(ddof=1)) > 1e-12:
+            t_stat_05 = float(stats.ttest_1samp(vals_05, popmean=0.0).statistic)
+        else:
+            t_stat_05 = 0.0
+
+        # Principled classification based strictly on tradable post-t0-close drift
+        if post_1_5 > 0.001 and t_stat >= 1.28:
             classification = "follows_news"
-        elif ev0_mean > 0.002 and abs(ev0_mean) >= 0.7 * max(post_0_5, 1e-6) and post_1_5 <= 0.001:
-            classification = "overnight_gap"
-        elif pre_mean > 0.002 and (post_0_5 <= 0 or pre_mean > 1.5 * max(post_0_5, 0.0)):
+        elif (pre_mean > 0.0015 and post_1_5 <= 0.0005) or (post_1_5 < -0.001 and t_stat <= -1.28):
             classification = "priced_in"
+        elif ev0_mean > 0.002 and abs(post_1_5) <= 0.0015:
+            classification = "overnight_gap"
         else:
             classification = "mixed"
 
@@ -851,6 +859,7 @@ def compute_news_following_scores(
             "car_post_0_p5": round(post_0_5, 6),
             "car_post_1_p5": round(post_1_5, 6),
             "t_stat": round(t_stat, 4),
+            "t_stat_post_0_5": round(t_stat_05, 4),
             "p_value": round(p_val, 6),
             "n_events": n,
             "latest_close": latest_closes.get(ticker),
@@ -898,26 +907,36 @@ def compute_publisher_leaderboard(
         if n < min_events:
             continue
 
-        car_post = g["car_post_0_p5"].to_numpy(dtype=float)
+        # Evaluate publisher edge on strictly tradable post-t0-close CAR[+1,+5]
+        # (prevents ex-post intraday commentary blogs from topping the leaderboard!)
+        car_post = g["car_post_1_p5"].to_numpy(dtype=float)
         avg_abs_car = float(np.nanmean(np.abs(car_post)))
 
-        pos = g[g["sentiment_label"] == "positive"]["car_post_0_p5"].to_numpy(dtype=float)
-        neg = g[g["sentiment_label"] == "negative"]["car_post_0_p5"].to_numpy(dtype=float)
+        pos = g[g["sentiment_label"] == "positive"]["car_post_1_p5"].to_numpy(dtype=float)
+        neg = g[g["sentiment_label"] == "negative"]["car_post_1_p5"].to_numpy(dtype=float)
         if pos.size >= 3 and neg.size >= 3:
             spread = float(np.nanmean(pos) - np.nanmean(neg))
         else:
             spread = None
 
+        pos_0 = g[g["sentiment_label"] == "positive"]["car_event_0"].to_numpy(dtype=float)
+        neg_0 = g[g["sentiment_label"] == "negative"]["car_event_0"].to_numpy(dtype=float)
+        ev0_spread = (
+            float(np.nanmean(pos_0) - np.nanmean(neg_0))
+            if pos_0.size >= 3 and neg_0.size >= 3
+            else None
+        )
+
         dir_g = g[g["sentiment_label"].isin(["positive", "negative"])]
         if len(dir_g) >= 5:
             sign = np.where(dir_g["sentiment_label"] == "positive", 1.0, -1.0)
-            hit_rate = float(np.mean(sign * dir_g["car_post_0_p5"].to_numpy(dtype=float) > 0))
+            hit_rate = float(np.mean(sign * dir_g["car_post_1_p5"].to_numpy(dtype=float) > 0))
         else:
             hit_rate = None
 
         avg_lead = lead_by_publisher.get((str(source_id), str(publisher_name)))
 
-        # Transparent composite edge score (0..100 scale)
+        # Transparent composite edge score (0..100 scale) on strictly tradable CAR[+1,+5]
         spread_component = float(np.clip((spread or 0.0) * 1500.0, -30.0, 30.0))
         hit_component = float(np.clip(((hit_rate if hit_rate is not None else 0.5) - 0.5) * 100.0, -25.0, 25.0))
         lead_component = float(np.clip((avg_lead or 0.0) / 10.0, -10.0, 10.0))
@@ -931,6 +950,7 @@ def compute_publisher_leaderboard(
                 "n_events": n,
                 "avg_abs_car_post": round(avg_abs_car, 6),
                 "pos_neg_spread": round(spread, 6) if spread is not None else None,
+                "ev0_spread": round(ev0_spread, 6) if ev0_spread is not None else None,
                 "hit_rate": round(hit_rate, 4) if hit_rate is not None else None,
                 "avg_lead_minutes": round(avg_lead, 2) if avg_lead is not None else None,
                 "edge_score": round(edge_score, 2),
