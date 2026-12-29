@@ -1,0 +1,73 @@
+market_code: IN
+market_name: India (NSE / BSE)
+currency: INR
+timezone: Asia/Kolkata
+benchmark_ticker: "^NSEI"
+secondary_benchmark: "^BSESN"
+
+trading_hours:
+  pre_open: "09:00"
+  open: "09:15"
+  close: "15:30"
+
+google_news:
+  hl: "en-IN"
+  gl: "IN"
+  ceid: "IN:en"
+  query_suffix: "NSE OR BSE OR share OR stock OR results OR earnings"
+
+gdelt:
+  source_country: "india"
+  timespan: "3m"
+  maxrecords: 100
+
+reddit:
+  subreddits:
+    - IndianStreetBets
+    - IndiaInvestments
+    - IndianStockMarket
+    - dalalstreetbets
+
+# Realistic execution friction for future blind paper-trading agent
+costs:
+  delivery_brokerage_pct: 0.0
+  intraday_brokerage_pct: 0.0003
+  stt_delivery_buy_pct: 0.001
+  stt_delivery_sell_pct: 0.001
+  exchange_txn_pct: 0.0000345
+  sebi_charges_pct: 0.000001
+  stamp_duty_buy_pct: 0.00015
+  gst_on_charges_pct: 0.18
+  default_slippage_bps: 8.0
+
+# Major NSE/BSE holidays (extend annually via exchange calendar API)
+holidays:
+  - "2025-02-26"
+  - "2025-03-14"
+  - "2025-03-31"
+  - "2025-04-10"
+  - "2025-04-14"
+  - "2025-04-18"
+  - "2025-05-01"
+  - "2025-08-15"
+  - "2025-08-27"
+  - "2025-10-02"
+  - "2025-10-21"
+  - "2025-10-22"
+  - "2025-11-05"
+  - "2025-12-25"
+  - "2026-01-26"
+  - "2026-03-03"
+  - "2026-03-26"
+  - "2026-03-31"
+  - "2026-04-03"
+  - "2026-04-14"
+  - "2026-05-01"
+  - "2026-05-28"
+  - "2026-06-26"
+  - "2026-09-14"
+  - "2026-10-02"
+  - "2026-10-20"
+  - "2026-11-10"
+  - "2026-11-24"
+  - "2026-12-25"

@@ -1,0 +1,694 @@
+# Starter Tier-1 NSE/BSE Security Master (keyed by globally unique ISIN)
+# Easily extendable to full NIFTY 500 / all 5,000+ NSE & BSE listings.
+securities:
+  - isin: INE002A01018
+    primary_ticker: RELIANCE.NS
+    exchange: NSE
+    nse_symbol: RELIANCE
+    bse_scrip_code: "500325"
+    company_name: Reliance Industries
+    sector: Energy
+    industry: Oil Gas & Conglomerate
+    benchmark_ticker: "^NSEI"
+    wiki_title: Reliance_Industries
+    tier: 1
+    aliases:
+      - Reliance Industries
+      - Reliance Industries Ltd
+      - RELIANCE
+      - RIL
+      - Reliance Retail
+      - Reliance Jio
+    exclude_terms:
+      - Reliance Infra
+      - Reliance Infrastructure
+      - Reliance Power
+      - Reliance Capital
+      - Reliance Communications
+      - Reliance Home Finance
+      - Reliance Nippon
+      - RCom
+      - RPower
+      - RInfra
+      - reliance on
+      - self-reliance
+
+  - isin: INE467B01029
+    primary_ticker: TCS.NS
+    exchange: NSE
+    nse_symbol: TCS
+    bse_scrip_code: "532540"
+    company_name: Tata Consultancy Services
+    sector: IT
+    industry: IT Services
+    benchmark_ticker: "^NSEI"
+    wiki_title: Tata_Consultancy_Services
+    tier: 1
+    aliases:
+      - Tata Consultancy Services
+      - Tata Consultancy
+      - TCS
+
+  - isin: INE009A01021
+    primary_ticker: INFY.NS
+    exchange: NSE
+    nse_symbol: INFY
+    bse_scrip_code: "500209"
+    company_name: Infosys
+    sector: IT
+    industry: IT Services
+    benchmark_ticker: "^NSEI"
+    wiki_title: Infosys
+    tier: 1
+    aliases:
+      - Infosys
+      - Infosys Ltd
+      - INFY
+
+  - isin: INE040A01034
+    primary_ticker: HDFCBANK.NS
+    exchange: NSE
+    nse_symbol: HDFCBANK
+    bse_scrip_code: "500180"
+    company_name: HDFC Bank
+    sector: Financials
+    industry: Private Bank
+    benchmark_ticker: "^NSEI"
+    wiki_title: HDFC_Bank
+    tier: 1
+    aliases:
+      - HDFC Bank
+      - HDFCBANK
+
+  - isin: INE155A01022
+    primary_ticker: TMPV.NS
+    exchange: NSE
+    nse_symbol: TMPV
+    bse_scrip_code: "500570"
+    company_name: Tata Motors
+    sector: Auto
+    industry: Automobiles
+    benchmark_ticker: "^NSEI"
+    wiki_title: Tata_Motors
+    tier: 1
+    aliases:
+      - Tata Motors
+      - Tata Motors Passenger Vehicles
+      - TATAMOTORS
+      - TMPV
+      - Jaguar Land Rover
+
+  - isin: INE090A01021
+    primary_ticker: ICICIBANK.NS
+    exchange: NSE
+    nse_symbol: ICICIBANK
+    bse_scrip_code: "532174"
+    company_name: ICICI Bank
+    sector: Financials
+    industry: Private Bank
+    benchmark_ticker: "^NSEI"
+    wiki_title: ICICI_Bank
+    tier: 1
+    aliases:
+      - ICICI Bank
+      - ICICIBANK
+
+  - isin: INE062A01020
+    primary_ticker: SBIN.NS
+    exchange: NSE
+    nse_symbol: SBIN
+    bse_scrip_code: "500112"
+    company_name: State Bank of India
+    sector: Financials
+    industry: Public Bank
+    benchmark_ticker: "^NSEI"
+    wiki_title: State_Bank_of_India
+    tier: 1
+    aliases:
+      - State Bank of India
+      - SBI
+      - SBIN
+    exclude_terms:
+      - SBI Life
+      - SBI Cards
+      - SBI Card
+      - SBI Mutual Fund
+
+  - isin: INE397D01024
+    primary_ticker: BHARTIARTL.NS
+    exchange: NSE
+    nse_symbol: BHARTIARTL
+    bse_scrip_code: "532454"
+    company_name: Bharti Airtel
+    sector: Telecom
+    industry: Telecom Services
+    benchmark_ticker: "^NSEI"
+    wiki_title: Bharti_Airtel
+    tier: 1
+    aliases:
+      - Bharti Airtel
+      - Airtel
+      - BHARTIARTL
+
+  - isin: INE154A01025
+    primary_ticker: ITC.NS
+    exchange: NSE
+    nse_symbol: ITC
+    bse_scrip_code: "500875"
+    company_name: ITC Limited
+    sector: Consumer
+    industry: FMCG & Diversified
+    benchmark_ticker: "^NSEI"
+    wiki_title: ITC_Limited
+    tier: 1
+    aliases:
+      - ITC Ltd
+      - ITC Limited
+      - ITC
+    exclude_terms:
+      - Input Tax Credit
+      - International Trade Centre
+      - Citrix
+      - ITC Hotels
+
+  - isin: INE018A01030
+    primary_ticker: LT.NS
+    exchange: NSE
+    nse_symbol: LT
+    bse_scrip_code: "500510"
+    company_name: Larsen & Toubro
+    sector: Industrials
+    industry: Engineering & Construction
+    benchmark_ticker: "^NSEI"
+    wiki_title: Larsen_%26_Toubro
+    tier: 1
+    aliases:
+      - Larsen & Toubro
+      - Larsen and Toubro
+      - L&T
+    exclude_terms:
+      - L&T Finance
+      - L&T Technology
+      - LTIMindtree
+
+  - isin: INE075A01022
+    primary_ticker: WIPRO.NS
+    exchange: NSE
+    nse_symbol: WIPRO
+    bse_scrip_code: "507685"
+    company_name: Wipro
+    sector: IT
+    industry: IT Services
+    benchmark_ticker: "^NSEI"
+    wiki_title: Wipro
+    tier: 1
+    aliases:
+      - Wipro
+      - WIPRO
+
+  - isin: INE860A01027
+    primary_ticker: HCLTECH.NS
+    exchange: NSE
+    nse_symbol: HCLTECH
+    bse_scrip_code: "532281"
+    company_name: HCL Technologies
+    sector: IT
+    industry: IT Services
+    benchmark_ticker: "^NSEI"
+    wiki_title: HCLTech
+    tier: 1
+    aliases:
+      - HCL Technologies
+      - HCLTech
+      - HCL Tech
+      - HCLTECH
+
+  - isin: INE238A01034
+    primary_ticker: AXISBANK.NS
+    exchange: NSE
+    nse_symbol: AXISBANK
+    bse_scrip_code: "532215"
+    company_name: Axis Bank
+    sector: Financials
+    industry: Private Bank
+    benchmark_ticker: "^NSEI"
+    wiki_title: Axis_Bank
+    tier: 1
+    aliases:
+      - Axis Bank
+      - AXISBANK
+
+  - isin: INE237A01028
+    primary_ticker: KOTAKBANK.NS
+    exchange: NSE
+    nse_symbol: KOTAKBANK
+    bse_scrip_code: "500247"
+    company_name: Kotak Mahindra Bank
+    sector: Financials
+    industry: Private Bank
+    benchmark_ticker: "^NSEI"
+    wiki_title: Kotak_Mahindra_Bank
+    tier: 1
+    aliases:
+      - Kotak Mahindra Bank
+      - Kotak Bank
+      - KOTAKBANK
+
+  - isin: INE296A01024
+    primary_ticker: BAJFINANCE.NS
+    exchange: NSE
+    nse_symbol: BAJFINANCE
+    bse_scrip_code: "500034"
+    company_name: Bajaj Finance
+    sector: Financials
+    industry: NBFC
+    benchmark_ticker: "^NSEI"
+    wiki_title: Bajaj_Finance
+    tier: 1
+    aliases:
+      - Bajaj Finance
+      - BAJFINANCE
+
+  - isin: INE423A01024
+    primary_ticker: ADANIENT.NS
+    exchange: NSE
+    nse_symbol: ADANIENT
+    bse_scrip_code: "512599"
+    company_name: Adani Enterprises
+    sector: Industrials
+    industry: Conglomerate
+    benchmark_ticker: "^NSEI"
+    wiki_title: Adani_Enterprises
+    tier: 1
+    aliases:
+      - Adani Enterprises
+      - ADANIENT
+
+  # --- TIER 2: Extended NIFTY 50 Universe (ready for scheduled / on-demand enrichment) ---
+  - isin: INE044A01036
+    primary_ticker: SUNPHARMA.NS
+    exchange: NSE
+    nse_symbol: SUNPHARMA
+    company_name: Sun Pharmaceutical
+    sector: Healthcare
+    industry: Pharmaceuticals
+    benchmark_ticker: "^NSEI"
+    wiki_title: Sun_Pharmaceutical
+    tier: 2
+    aliases: [Sun Pharma, Sun Pharmaceutical, SUNPHARMA]
+
+  - isin: INE089A01031
+    primary_ticker: DRREDDY.NS
+    exchange: NSE
+    nse_symbol: DRREDDY
+    company_name: Dr Reddy's Laboratories
+    sector: Healthcare
+    industry: Pharmaceuticals
+    benchmark_ticker: "^NSEI"
+    wiki_title: Dr._Reddy's_Laboratories
+    tier: 2
+    aliases: ["Dr Reddy's", "Dr. Reddy's", "Dr Reddys", DRREDDY]
+
+  - isin: INE059A01026
+    primary_ticker: CIPLA.NS
+    exchange: NSE
+    nse_symbol: CIPLA
+    company_name: Cipla
+    sector: Healthcare
+    industry: Pharmaceuticals
+    benchmark_ticker: "^NSEI"
+    wiki_title: Cipla
+    tier: 2
+    aliases: [Cipla, CIPLA]
+
+  - isin: INE101A01026
+    primary_ticker: M&M.NS
+    exchange: NSE
+    nse_symbol: M&M
+    company_name: Mahindra & Mahindra
+    sector: Auto
+    industry: Automobiles
+    benchmark_ticker: "^NSEI"
+    wiki_title: Mahindra_%26_Mahindra
+    tier: 2
+    aliases: ["Mahindra & Mahindra", "Mahindra and Mahindra", "M&M"]
+
+  - isin: INE585B01010
+    primary_ticker: MARUTI.NS
+    exchange: NSE
+    nse_symbol: MARUTI
+    company_name: Maruti Suzuki
+    sector: Auto
+    industry: Automobiles
+    benchmark_ticker: "^NSEI"
+    wiki_title: Maruti_Suzuki
+    tier: 2
+    aliases: [Maruti Suzuki, MARUTI]
+
+  - isin: INE917I01010
+    primary_ticker: BAJAJ-AUTO.NS
+    exchange: NSE
+    nse_symbol: BAJAJ-AUTO
+    company_name: Bajaj Auto
+    sector: Auto
+    industry: Automobiles
+    benchmark_ticker: "^NSEI"
+    wiki_title: Bajaj_Auto
+    tier: 2
+    aliases: [Bajaj Auto, BAJAJ-AUTO]
+
+  - isin: INE066A01021
+    primary_ticker: EICHERMOT.NS
+    exchange: NSE
+    nse_symbol: EICHERMOT
+    company_name: Eicher Motors
+    sector: Auto
+    industry: Automobiles
+    benchmark_ticker: "^NSEI"
+    wiki_title: Eicher_Motors
+    tier: 2
+    aliases: [Eicher Motors, Royal Enfield, EICHERMOT]
+
+  - isin: INE030A01027
+    primary_ticker: HINDUNILVR.NS
+    exchange: NSE
+    nse_symbol: HINDUNILVR
+    company_name: Hindustan Unilever
+    sector: Consumer
+    industry: FMCG
+    benchmark_ticker: "^NSEI"
+    wiki_title: Hindustan_Unilever
+    tier: 2
+    aliases: [Hindustan Unilever, HUL, HINDUNILVR]
+
+  - isin: INE239A01024
+    primary_ticker: NESTLEIND.NS
+    exchange: NSE
+    nse_symbol: NESTLEIND
+    company_name: Nestle India
+    sector: Consumer
+    industry: FMCG
+    benchmark_ticker: "^NSEI"
+    wiki_title: Nestlé_India
+    tier: 2
+    aliases: [Nestle India, NESTLEIND]
+
+  - isin: INE216A01030
+    primary_ticker: BRITANNIA.NS
+    exchange: NSE
+    nse_symbol: BRITANNIA
+    company_name: Britannia Industries
+    sector: Consumer
+    industry: FMCG
+    benchmark_ticker: "^NSEI"
+    wiki_title: Britannia_Industries
+    tier: 2
+    aliases: [Britannia Industries, BRITANNIA]
+
+  - isin: INE280A01028
+    primary_ticker: TITAN.NS
+    exchange: NSE
+    nse_symbol: TITAN
+    company_name: Titan Company
+    sector: Consumer
+    industry: Retail & Jewellery
+    benchmark_ticker: "^NSEI"
+    wiki_title: Titan_Company
+    tier: 2
+    aliases: [Titan Company, Tanishq, TITAN]
+
+  - isin: INE021A01026
+    primary_ticker: ASIANPAINT.NS
+    exchange: NSE
+    nse_symbol: ASIANPAINT
+    company_name: Asian Paints
+    sector: Consumer
+    industry: Paints
+    benchmark_ticker: "^NSEI"
+    wiki_title: Asian_Paints
+    tier: 2
+    aliases: [Asian Paints, ASIANPAINT]
+
+  - isin: INE081A01020
+    primary_ticker: TATASTEEL.NS
+    exchange: NSE
+    nse_symbol: TATASTEEL
+    company_name: Tata Steel
+    sector: Metals
+    industry: Steel
+    benchmark_ticker: "^NSEI"
+    wiki_title: Tata_Steel
+    tier: 2
+    aliases: [Tata Steel, TATASTEEL]
+
+  - isin: INE019A01038
+    primary_ticker: JSWSTEEL.NS
+    exchange: NSE
+    nse_symbol: JSWSTEEL
+    company_name: JSW Steel
+    sector: Metals
+    industry: Steel
+    benchmark_ticker: "^NSEI"
+    wiki_title: JSW_Steel
+    tier: 2
+    aliases: [JSW Steel, JSWSTEEL]
+
+  - isin: INE038A01020
+    primary_ticker: HINDALCO.NS
+    exchange: NSE
+    nse_symbol: HINDALCO
+    company_name: Hindalco Industries
+    sector: Metals
+    industry: Aluminium
+    benchmark_ticker: "^NSEI"
+    wiki_title: Hindalco_Industries
+    tier: 2
+    aliases: [Hindalco, Hindalco Industries, HINDALCO]
+
+  - isin: INE522F01014
+    primary_ticker: COALINDIA.NS
+    exchange: NSE
+    nse_symbol: COALINDIA
+    company_name: Coal India
+    sector: Energy
+    industry: Mining
+    benchmark_ticker: "^NSEI"
+    wiki_title: Coal_India
+    tier: 2
+    aliases: [Coal India, COALINDIA]
+
+  - isin: INE213A01029
+    primary_ticker: ONGC.NS
+    exchange: NSE
+    nse_symbol: ONGC
+    company_name: ONGC
+    sector: Energy
+    industry: Oil & Gas
+    benchmark_ticker: "^NSEI"
+    wiki_title: Oil_and_Natural_Gas_Corporation
+    tier: 2
+    aliases: [Oil and Natural Gas Corporation, ONGC]
+
+  - isin: INE733E01010
+    primary_ticker: NTPC.NS
+    exchange: NSE
+    nse_symbol: NTPC
+    company_name: NTPC
+    sector: Utilities
+    industry: Power
+    benchmark_ticker: "^NSEI"
+    wiki_title: NTPC_Limited
+    tier: 2
+    aliases: [NTPC Limited, NTPC]
+
+  - isin: INE752E01010
+    primary_ticker: POWERGRID.NS
+    exchange: NSE
+    nse_symbol: POWERGRID
+    company_name: Power Grid Corporation
+    sector: Utilities
+    industry: Power Transmission
+    benchmark_ticker: "^NSEI"
+    wiki_title: Power_Grid_Corporation_of_India
+    tier: 2
+    aliases: [Power Grid, Power Grid Corporation, POWERGRID]
+
+  - isin: INE481G01011
+    primary_ticker: ULTRACEMCO.NS
+    exchange: NSE
+    nse_symbol: ULTRACEMCO
+    company_name: UltraTech Cement
+    sector: Materials
+    industry: Cement
+    benchmark_ticker: "^NSEI"
+    wiki_title: UltraTech_Cement
+    tier: 2
+    aliases: [UltraTech Cement, ULTRACEMCO]
+
+  - isin: INE047A01021
+    primary_ticker: GRASIM.NS
+    exchange: NSE
+    nse_symbol: GRASIM
+    company_name: Grasim Industries
+    sector: Materials
+    industry: Diversified
+    benchmark_ticker: "^NSEI"
+    wiki_title: Grasim_Industries
+    tier: 2
+    aliases: [Grasim Industries, GRASIM]
+
+  - isin: INE742F01042
+    primary_ticker: ADANIPORTS.NS
+    exchange: NSE
+    nse_symbol: ADANIPORTS
+    company_name: Adani Ports
+    sector: Industrials
+    industry: Ports & Logistics
+    benchmark_ticker: "^NSEI"
+    wiki_title: Adani_Ports_%26_SEZ
+    tier: 2
+    aliases: [Adani Ports, APSEZ, ADANIPORTS]
+
+  - isin: INE669C01036
+    primary_ticker: TECHM.NS
+    exchange: NSE
+    nse_symbol: TECHM
+    company_name: Tech Mahindra
+    sector: IT
+    industry: IT Services
+    benchmark_ticker: "^NSEI"
+    wiki_title: Tech_Mahindra
+    tier: 2
+    aliases: [Tech Mahindra, TECHM]
+
+  - isin: INE918I01026
+    primary_ticker: BAJAJFINSV.NS
+    exchange: NSE
+    nse_symbol: BAJAJFINSV
+    company_name: Bajaj Finserv
+    sector: Financials
+    industry: Financial Services
+    benchmark_ticker: "^NSEI"
+    wiki_title: Bajaj_Finserv
+    tier: 2
+    aliases: [Bajaj Finserv, BAJAJFINSV]
+
+  - isin: INE095A01012
+    primary_ticker: INDUSINDBK.NS
+    exchange: NSE
+    nse_symbol: INDUSINDBK
+    company_name: IndusInd Bank
+    sector: Financials
+    industry: Private Bank
+    benchmark_ticker: "^NSEI"
+    wiki_title: IndusInd_Bank
+    tier: 2
+    aliases: [IndusInd Bank, INDUSINDBK]
+
+  - isin: INE263A01024
+    primary_ticker: BEL.NS
+    exchange: NSE
+    nse_symbol: BEL
+    company_name: Bharat Electronics
+    sector: Industrials
+    industry: Defence
+    benchmark_ticker: "^NSEI"
+    wiki_title: Bharat_Electronics
+    tier: 2
+    aliases: [Bharat Electronics, BEL]
+
+  - isin: INE849A01020
+    primary_ticker: TRENT.NS
+    exchange: NSE
+    nse_symbol: TRENT
+    company_name: Trent
+    sector: Consumer
+    industry: Retail
+    benchmark_ticker: "^NSEI"
+    wiki_title: Trent_(company)
+    tier: 2
+    aliases: [Trent Ltd, Trent Limited, TRENT, Zudio]
+
+  - isin: INE758T01015
+    primary_ticker: ETERNAL.NS
+    exchange: NSE
+    nse_symbol: ETERNAL
+    company_name: Zomato
+    sector: Consumer
+    industry: Food Delivery & Q-Commerce
+    benchmark_ticker: "^NSEI"
+    wiki_title: Eternal_Limited
+    tier: 2
+    aliases: [Eternal Ltd, Eternal Limited, Zomato, Blinkit, ETERNAL]
+
+  - isin: INE123W01016
+    primary_ticker: SBILIFE.NS
+    exchange: NSE
+    nse_symbol: SBILIFE
+    company_name: SBI Life Insurance
+    sector: Financials
+    industry: Insurance
+    benchmark_ticker: "^NSEI"
+    wiki_title: SBI_Life_Insurance_Company
+    tier: 2
+    aliases: [SBI Life, SBI Life Insurance, SBILIFE]
+
+  - isin: INE795G01014
+    primary_ticker: HDFCLIFE.NS
+    exchange: NSE
+    nse_symbol: HDFCLIFE
+    company_name: HDFC Life Insurance
+    sector: Financials
+    industry: Insurance
+    benchmark_ticker: "^NSEI"
+    wiki_title: HDFC_Life
+    tier: 2
+    aliases: [HDFC Life, HDFC Life Insurance, HDFCLIFE]
+
+  - isin: INE029A01011
+    primary_ticker: BPCL.NS
+    exchange: NSE
+    nse_symbol: BPCL
+    company_name: Bharat Petroleum
+    sector: Energy
+    industry: Oil & Gas
+    benchmark_ticker: "^NSEI"
+    wiki_title: Bharat_Petroleum
+    tier: 2
+    aliases: [Bharat Petroleum, BPCL]
+
+  - isin: INE437A01024
+    primary_ticker: APOLLOHOSP.NS
+    exchange: NSE
+    nse_symbol: APOLLOHOSP
+    company_name: Apollo Hospitals
+    sector: Healthcare
+    industry: Hospitals
+    benchmark_ticker: "^NSEI"
+    wiki_title: Apollo_Hospitals
+    tier: 2
+    aliases: [Apollo Hospitals, APOLLOHOSP]
+
+  - isin: INE002S01010
+    primary_ticker: JIOFIN.NS
+    exchange: NSE
+    nse_symbol: JIOFIN
+    company_name: Jio Financial Services
+    sector: Financials
+    industry: Financial Services
+    benchmark_ticker: "^NSEI"
+    wiki_title: Jio_Financial_Services
+    tier: 2
+    aliases: [Jio Financial, Jio Financial Services, JIOFIN]
+
+  - isin: INE192A01025
+    primary_ticker: TATACONSUM.NS
+    exchange: NSE
+    nse_symbol: TATACONSUM
+    company_name: Tata Consumer Products
+    sector: Consumer
+    industry: FMCG
+    benchmark_ticker: "^NSEI"
+    wiki_title: Tata_Consumer_Products
+    tier: 2
+    aliases: [Tata Consumer, Tata Consumer Products, TATACONSUM]

@@ -6,6 +6,10 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 venv/
+.venv/
+.pytest_cache/
+*.db-wal
+*.db-shm
 .vscode/
 ~$*.docx
 node_modules/

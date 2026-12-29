@@ -1,0 +1,452 @@
+# Maximized India Source Registry — Config-driven, pluggable, zero core-code changes.
+sources:
+  # --- TIER A: Official Exchange Filings & Regulators ---
+  - source_id: bse_filings
+    source_name: BSE Corporate Announcements API
+    source_type: official_filing
+    trust_tier: A
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 1.00
+    fetch_mode: filing
+    requires_key: false
+    url: https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w
+    is_active: true
+
+  - source_id: nse_filings
+    source_name: NSE Corporate Announcements API
+    source_type: official_filing
+    trust_tier: A
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 1.00
+    fetch_mode: filing
+    requires_key: false
+    url: https://www.nseindia.com/api/corporate-announcements
+    is_active: true
+
+  - source_id: nse_rss
+    source_name: NSE Official Announcements & Actions RSS
+    source_type: official_filing
+    trust_tier: A
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 1.00
+    fetch_mode: rss
+    requires_key: false
+    url: https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml
+    is_active: true
+    meta:
+      feed_urls:
+        - https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml
+        - https://nsearchives.nseindia.com/content/RSS/Board_Meetings.xml
+        - https://nsearchives.nseindia.com/content/RSS/Corporate_action.xml
+        - https://nsearchives.nseindia.com/content/RSS/Circulars.xml
+
+  - source_id: rbi_press
+    source_name: RBI Press Releases, Notifications & Speeches
+    source_type: regulator
+    trust_tier: A
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 1.00
+    fetch_mode: rss
+    requires_key: false
+    url: https://rbi.org.in/pressreleases_rss.xml
+    is_active: true
+    meta:
+      feed_urls:
+        - https://rbi.org.in/pressreleases_rss.xml
+        - https://rbi.org.in/notifications_rss.xml
+        - https://www.rbi.org.in/speeches_rss.xml
+
+  - source_id: sebi_orders
+    source_name: SEBI Press Releases, Circulars & Orders
+    source_type: regulator
+    trust_tier: A
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 1.00
+    fetch_mode: rss
+    requires_key: false
+    url: https://www.sebi.gov.in/sebirss.xml
+    is_active: true
+    meta:
+      verify_ssl: false
+      feed_urls:
+        - https://www.sebi.gov.in/sebirss.xml
+
+  - source_id: pib_india
+    source_name: PIB India Official Press Releases
+    source_type: regulator
+    trust_tier: A
+    speed_class: fast
+    market_scope: IN
+    base_reliability: 0.95
+    fetch_mode: rss
+    requires_key: false
+    url: https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3
+    is_active: true
+    meta:
+      verify_ssl: false
+      feed_urls:
+        - https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3
+        - https://news.google.com/rss/search?q=site:pib.gov.in+(finance+OR+economy+OR+RBI+OR+industry+OR+defence+OR+energy)&hl=en-IN&gl=IN&ceid=IN:en
+
+  # --- TIER B: Top Indian Business, Market & Tech Media RSS ---
+  - source_id: et_markets
+    source_name: Economic Times (Markets, Stocks, Economy, News)
+    source_type: business_media
+    trust_tier: B
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 0.85
+    fetch_mode: rss
+    requires_key: false
+    url: https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms
+    is_active: true
+    meta:
+      feed_urls:
+        - https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms
+        - https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms
+        - https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms
+        - https://economictimes.indiatimes.com/news/rssfeeds/1715249553.cms
+        - https://economictimes.indiatimes.com/rssfeedstopstories.cms
+
+  - source_id: livemint
+    source_name: LiveMint (Markets, Companies, Money, Industry)
+    source_type: business_media
+    trust_tier: B
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 0.85
+    fetch_mode: rss
+    requires_key: false
+    url: https://www.livemint.com/rss/markets
+    is_active: true
+    meta:
+      feed_urls:
+        - https://www.livemint.com/rss/markets
+        - https://www.livemint.com/rss/companies
+        - https://www.livemint.com/rss/money
+        - https://www.livemint.com/rss/industry
+
+  - source_id: business_standard
+    source_name: Business Standard (Markets, Companies, Economy)
+    source_type: business_media
+    trust_tier: B
+    speed_class: fast
+    market_scope: IN
+    base_reliability: 0.85
+    fetch_mode: rss
+    requires_key: false
+    url: https://www.business-standard.com/rss/markets-106.rss
+    is_active: true
+    meta:
+      feed_urls:
+        - https://www.business-standard.com/rss/markets-106.rss
+        - https://www.business-standard.com/rss/companies-101.rss
+        - https://www.business-standard.com/rss/economy-102.rss
+        - https://www.business-standard.com/rss/home_page_top_stories.rss
+
+  - source_id: cnbc_tv18
+    source_name: CNBC-TV18 (Markets & Latest)
+    source_type: business_media
+    trust_tier: B
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 0.83
+    fetch_mode: rss
+    requires_key: false
+    url: https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml
+    is_active: true
+    meta:
+      feed_urls:
+        - https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml
+        - https://www.cnbctv18.com/commonfeeds/v1/cne/rss/latest.xml
+
+  - source_id: moneycontrol
+    source_name: Moneycontrol (Business, Markets, Buzzing, Results, Recos)
+    source_type: business_media
+    trust_tier: B
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 0.80
+    fetch_mode: rss
+    requires_key: false
+    url: https://www.moneycontrol.com/rss/business.xml
+    is_active: true
+    meta:
+      feed_urls:
+        - https://www.moneycontrol.com/rss/business.xml
+        - https://www.moneycontrol.com/rss/latestnews.xml
+        - https://www.moneycontrol.com/rss/marketreports.xml
+        - https://www.moneycontrol.com/rss/buzzingstocks.xml
+        - https://www.moneycontrol.com/rss/results.xml
+        - https://www.moneycontrol.com/rss/economy.xml
+        - https://www.moneycontrol.com/rss/brokeragerecos.xml
+
+  - source_id: hindu_bl
+    source_name: The Hindu BusinessLine
+    source_type: business_media
+    trust_tier: B
+    speed_class: fast
+    market_scope: IN
+    base_reliability: 0.85
+    fetch_mode: rss
+    requires_key: false
+    url: https://www.thehindubusinessline.com/markets/feeder/default.rss
+    is_active: true
+    meta:
+      feed_urls:
+        - https://www.thehindubusinessline.com/markets/feeder/default.rss
+        - https://www.thehindubusinessline.com/markets/stock-markets/feeder/default.rss
+        - https://www.thehindubusinessline.com/companies/feeder/default.rss
+        - https://www.thehindubusinessline.com/economy/feeder/default.rss
+        - https://www.thehindubusinessline.com/money-and-banking/feeder/default.rss
+
+  - source_id: fin_express
+    source_name: Financial Express (via Google News Site RSS)
+    source_type: business_media
+    trust_tier: B
+    speed_class: fast
+    market_scope: IN
+    base_reliability: 0.80
+    fetch_mode: rss
+    requires_key: false
+    url: https://news.google.com/rss/search?q=site:financialexpress.com/market+OR+site:financialexpress.com/business&hl=en-IN&gl=IN&ceid=IN:en
+    is_active: true
+    meta:
+      feed_urls:
+        - https://news.google.com/rss/search?q=site:financialexpress.com/market&hl=en-IN&gl=IN&ceid=IN:en
+        - https://news.google.com/rss/search?q=site:financialexpress.com/business&hl=en-IN&gl=IN&ceid=IN:en
+
+  - source_id: et_now
+    source_name: ET Now Business
+    source_type: tv_business_media
+    trust_tier: B
+    speed_class: fast
+    market_scope: IN
+    base_reliability: 0.78
+    fetch_mode: rss
+    requires_key: false
+    url: https://www.etnownews.com/feeds/gns-etn-latest.xml
+    is_active: true
+    meta:
+      feed_urls:
+        - https://www.etnownews.com/feeds/gns-etn-latest.xml
+
+  - source_id: times_now_biz
+    source_name: Times Now Business & Economy
+    source_type: tv_business_media
+    trust_tier: B
+    speed_class: fast
+    market_scope: IN
+    base_reliability: 0.75
+    fetch_mode: rss
+    requires_key: false
+    url: https://www.timesnownews.com/feeds/gns-en-business-economy.xml
+    is_active: true
+    meta:
+      feed_urls:
+        - https://www.timesnownews.com/feeds/gns-en-business-economy.xml
+
+  - source_id: inc42
+    source_name: Inc42 (Tech & New-Age Stocks)
+    source_type: tech_startup
+    trust_tier: B
+    speed_class: fast
+    market_scope: IN
+    base_reliability: 0.78
+    fetch_mode: rss
+    requires_key: false
+    url: https://inc42.com/feed/
+    is_active: true
+    meta:
+      feed_urls:
+        - https://inc42.com/feed/
+        - https://inc42.com/buzz/feed/
+
+  - source_id: entrackr
+    source_name: Entrackr
+    source_type: tech_startup
+    trust_tier: B
+    speed_class: fast
+    market_scope: IN
+    base_reliability: 0.76
+    fetch_mode: rss
+    requires_key: false
+    url: https://entrackr.com/rss
+    is_active: true
+    meta:
+      feed_urls:
+        - https://entrackr.com/rss
+
+  - source_id: yourstory
+    source_name: YourStory
+    source_type: tech_startup
+    trust_tier: B
+    speed_class: periodic
+    market_scope: IN
+    base_reliability: 0.72
+    fetch_mode: rss
+    requires_key: false
+    url: https://yourstory.com/feed
+    is_active: true
+    meta:
+      feed_urls:
+        - https://yourstory.com/feed
+
+  - source_id: finshots
+    source_name: Finshots Business Digest
+    source_type: digest
+    trust_tier: B
+    speed_class: periodic
+    market_scope: IN
+    base_reliability: 0.82
+    fetch_mode: rss
+    requires_key: false
+    url: https://finshots.in/rss/
+    is_active: true
+    meta:
+      feed_urls:
+        - https://finshots.in/rss/
+
+  # --- TIER B: Global Aggregators (Real-Time + Historical) ---
+  - source_id: gnews_rss
+    source_name: Google News RSS (India Targeted)
+    source_type: aggregator
+    trust_tier: B
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 0.76
+    fetch_mode: gnews
+    requires_key: false
+    url: https://news.google.com/rss/search
+    is_active: true
+
+  - source_id: gdelt_v2
+    source_name: GDELT 2.0 Global DOC API
+    source_type: aggregator
+    trust_tier: B
+    speed_class: periodic
+    market_scope: GLOBAL
+    base_reliability: 0.72
+    fetch_mode: gdelt
+    requires_key: false
+    url: https://api.gdeltproject.org/api/v2/doc/doc
+    is_active: true
+
+  # --- TIER C: Social / Word-of-Mouth & Retail Attention ---
+  - source_id: hacker_news
+    source_name: Hacker News (Algolia API)
+    source_type: social_tech
+    trust_tier: C
+    speed_class: realtime
+    market_scope: GLOBAL
+    base_reliability: 0.60
+    fetch_mode: hn
+    requires_key: false
+    url: https://hn.algolia.com/api/v1/search_by_date
+    is_active: true
+
+  - source_id: wiki_views
+    source_name: Wikimedia Pageviews API
+    source_type: attention
+    trust_tier: C
+    speed_class: periodic
+    market_scope: GLOBAL
+    base_reliability: 0.70
+    fetch_mode: wiki
+    requires_key: false
+    url: https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article
+    is_active: true
+
+  - source_id: reddit_in
+    source_name: Reddit India Investing Subreddits
+    source_type: social_retail
+    trust_tier: C
+    speed_class: realtime
+    market_scope: IN
+    base_reliability: 0.45
+    fetch_mode: reddit
+    requires_key: true
+    env_key_name: REDDIT_CLIENT_ID
+    url: https://oauth.reddit.com
+    is_active: true
+
+  # --- TIER D: Verified Historical Kaggle Archives ---
+  - source_id: kaggle_bs_2003_2020
+    source_name: Kaggle Business Standard Financial News (2003-2020)
+    source_type: historical_dataset
+    trust_tier: D
+    speed_class: archive
+    market_scope: IN
+    base_reliability: 0.80
+    fetch_mode: kaggle
+    requires_key: true
+    env_key_name: KAGGLE_TOKEN
+    url: https://www.kaggle.com/datasets/hkapoor/indian-financial-news-articles-20032020
+    is_active: true
+    meta:
+      slug: hkapoor/indian-financial-news-articles-20032020
+
+  - source_id: kaggle_india_fin_2017_2021
+    source_name: Kaggle India Financial News Headlines (2017-2021)
+    source_type: historical_dataset
+    trust_tier: D
+    speed_class: archive
+    market_scope: IN
+    base_reliability: 0.76
+    fetch_mode: kaggle
+    requires_key: true
+    env_key_name: KAGGLE_TOKEN
+    url: https://www.kaggle.com/datasets/harshrkh/india-financial-news-headlines-sentiments
+    is_active: true
+    meta:
+      slug: harshrkh/india-financial-news-headlines-sentiments
+
+  - source_id: kaggle_et_2022_2025
+    source_name: Kaggle Economic Times Headlines (2022-2025)
+    source_type: historical_dataset
+    trust_tier: D
+    speed_class: archive
+    market_scope: IN
+    base_reliability: 0.82
+    fetch_mode: kaggle
+    requires_key: true
+    env_key_name: KAGGLE_TOKEN
+    url: https://www.kaggle.com/datasets/abhiaero/economic-times-headlines-india-2022-to-2025
+    is_active: true
+    meta:
+      slug: abhiaero/economic-times-headlines-india-2022-to-2025
+
+  - source_id: kaggle_fin_cleaned
+    source_name: Kaggle Financial News Cleaned Dataset
+    source_type: historical_dataset
+    trust_tier: D
+    speed_class: archive
+    market_scope: IN
+    base_reliability: 0.78
+    fetch_mode: kaggle
+    requires_key: true
+    env_key_name: KAGGLE_TOKEN
+    url: https://www.kaggle.com/datasets/aravsood7/sentiment-analysis-labelled-financial-news-data
+    is_active: true
+    meta:
+      slug: aravsood7/sentiment-analysis-labelled-financial-news-data
+
+  - source_id: kaggle_toi_2001_2023
+    source_name: Kaggle Times of India Headlines (2001-2023, opt-in)
+    source_type: historical_dataset
+    trust_tier: D
+    speed_class: archive
+    market_scope: IN
+    base_reliability: 0.70
+    fetch_mode: kaggle
+    requires_key: true
+    env_key_name: KAGGLE_TOKEN
+    url: https://www.kaggle.com/datasets/therohk/india-headlines-news-dataset
+    is_active: false
+    meta:
+      slug: therohk/india-headlines-news-dataset
