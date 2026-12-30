@@ -6,6 +6,7 @@ import { shortTicker } from './lib/format';
 import { SearchBar } from './components/SearchBar';
 import { LandingView } from './components/LandingView';
 import { StockDeepDiveView } from './components/StockDeepDiveView';
+import { GalleryHeading } from './shaders/neuform-isolated/NeuformIsolatedEffects';
 
 function parseTickerFromHash(): string | null {
   const hash = window.location.hash || '';
@@ -77,7 +78,31 @@ export default function App() {
         : 'Warming Up';
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" style={{ position: 'relative' }}>
+      <div
+        className="shader-frame"
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 0,
+          opacity: 0.22,
+          pointerEvents: 'none',
+          overflow: 'hidden',
+        }}
+      >
+        <GalleryHeading
+          variant="vertical-loop"
+          mode="dark"
+          font="didone"
+          weight="400"
+          headlineSize={1.25}
+          hue={0}
+          saturation={1.0}
+          brightness={1.0}
+        />
+      </div>
+      <div style={{ position: 'relative', zIndex: 1 }}>
       <header className="topbar">
         <div className="topbar-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -163,6 +188,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
